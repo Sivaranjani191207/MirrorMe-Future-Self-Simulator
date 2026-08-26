@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MirrorMe — A letter from who you're becoming</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0c10;
+    --bg-panel: #10131a;
+    --glass: rgba(199, 205, 214, 0.06);
+    --mercury-1: #c7cdd6;
+    --mercury-2: #8992a3;
+    --text-primary: #e8eaee;
+    --text-secondary: #878d99;
+    --text-faint: #4d525e;
+    --coral: #ff6a5c;
+    --teal: #6ee7b7;
+    --line: rgba(199, 205, 214, 0.12);
+    --font-display: 'Fraunces', serif;
+    --font-body: 'Inter', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    line-height: 1.5;
+    min-height: 100vh;
+  }
+
+  .wrap {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 48px 32px 80px;
+  }
+
+  /* HEADER */
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 56px;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 28px;
+  }
+
+  .logo {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 28px;
+    letter-spacing: -0.01em;
+  }
+  .logo span {
+    background: linear-gradient(120deg, var(--mercury-1), var(--mercury-2));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .tagline {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 300;
+    font-size: 17px;
+    color: var(--text-secondary);
+  }
+
+  .demo-toggle {
+    background: none;
+    border: 1px solid var(--line);
+    color: var(--text-secondary);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    padding: 7px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .demo-toggle:hover, .demo-toggle:focus-visible {
+    color: var(--text-primary);
+    border-color: var(--mercury-2);
+  }
+  .demo-toggle.active {
+    color: var(--teal);
+    border-color: var(--teal);
+  }
+
+  /* MIRROR SPLIT LAYOUT */
+  .mirror {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1px 1fr;
+    gap: 0;
+    align-items: start;
+  }
+
+  .mirror-line {
+    background: linear-gradient(to bottom, transparent, var(--line) 10%, var(--line) 90%, transparent);
+    min-height: 100%;
+    position: relative;
+  }
+  .mirror-line::before {
+    content: 'NOW';
+    position: absolute;
+    top: -22px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    color: var(--text-faint);
+    background: var(--bg);
+    padding: 0 8px;
+  }
+
+  .side { padding: 0 40px; }
+  .side.left { padding-left: 0; }
+  .side.right { padding-right: 0; }
+
+  .side-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    color: var(--text-faint);
+    margin-bottom: 24px;
+    text-transform: uppercase;
+  }
+
+  /* FORM */
+  .field { margin-bottom: 28px; }
+  .field label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-bottom: 10px;
+  }
+  .field label .val {
+    font-family: var(--font-mono);
+    color: var(--mercury-1);
+    font-weight: 500;
+  }
+  input[type=range] {
+    width: 100%;
+    -webkit-appearance: none;
+    height: 2px;
+    background: var(--line);
+    border-radius: 2px;
+    outline: none;
+  }
+  input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--mercury-1);
+    cursor: pointer;
+    box-shadow: 0 0 0 4px rgba(199,205,214,0.12);
+  }
+  input[type=range]::-moz-range-thumb {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--mercury-1);
+    cursor: pointer;
+    border: none;
+    box-shadow: 0 0 0 4px rgba(199,205,214,0.12);
+  }
+
+  .generate-btn {
+    width: 100%;
+    padding: 15px;
+    margin-top: 12px;
+    background: linear-gradient(120deg, var(--mercury-1), var(--mercury-2));
+    color: #0a0c10;
+    border: none;
+    border-radius: 6px;
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .generate-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(199,205,214,0.18); }
+  .generate-btn:active { transform: translateY(0); }
+  .generate-btn:disabled { opacity: 0.5; cursor: wait; }
+
+  /* RESULTS / FOG REVEAL */
+  .result-card {
+    position: relative;
+    background: var(--bg-panel);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 26px;
+    margin-bottom: 20px;
+    overflow: hidden;
+    min-height: 96px;
+  }
+  .result-card .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    color: var(--text-faint);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .result-card p {
+    font-family: var(--font-display);
+    font-weight: 300;
+    font-size: 17px;
+    line-height: 1.55;
+    margin: 0;
+    color: var(--text-primary);
+  }
+
+  .fog {
+    position: absolute;
+    inset: 0;
+    backdrop-filter: blur(14px);
+    background: rgba(20, 23, 30, 0.65);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-faint);
+    letter-spacing: 0.1em;
+    transition: opacity 0.9s ease, backdrop-filter 0.9s ease;
+  }
+  .fog.cleared {
+    opacity: 0;
+    backdrop-filter: blur(0px);
+    pointer-events: none;
+  }
+
+  .key-stat {
+    font-family: var(--font-mono);
+    font-size: 34px;
+    font-weight: 700;
+    color: var(--coral);
+    margin: 18px 0 6px;
+    letter-spacing: -0.02em;
+  }
+  .key-stat-label {
+    font-size: 11px;
+    color: var(--text-faint);
+    letter-spacing: 0.05em;
+  }
+
+  /* TIMELINE */
+  .timeline {
+    display: flex;
+    align-items: center;
+    margin: 40px 0 8px;
+    padding: 0 4px;
+  }
+  .tl-point { text-align: center; flex: 0 0 auto; }
+  .tl-dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--mercury-1);
+    margin: 0 auto 8px;
+    box-shadow: 0 0 0 5px rgba(199,205,214,0.1);
+  }
+  .tl-line { flex: 1; height: 1px; background: var(--line); margin: 0 -2px -22px; }
+  .tl-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--text-faint);
+    letter-spacing: 0.08em;
+  }
+
+  /* WHAT IF SECTION */
+  .whatif {
+    margin-top: 64px;
+    padding-top: 40px;
+    border-top: 1px solid var(--line);
+  }
+  .whatif-header {
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 500;
+    margin-bottom: 6px;
+  }
+  .whatif-sub {
+    color: var(--text-secondary);
+    font-size: 14px;
+    margin-bottom: 28px;
+  }
+  .whatif-grid {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 40px;
+    align-items: start;
+  }
+  .improvement-banner {
+    display: none;
+    background: rgba(110, 231, 183, 0.08);
+    border: 1px solid rgba(110, 231, 183, 0.25);
+    color: var(--teal);
+    font-family: var(--font-mono);
+    font-size: 13px;
+    padding: 12px 16px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+  }
+  .improvement-banner.show { display: block; }
+
+  .recalc-btn {
+    background: none;
+    border: 1px solid var(--mercury-2);
+    color: var(--mercury-1);
+    padding: 10px 18px;
+    border-radius: 6px;
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: all 0.2s;
+  }
+  .recalc-btn:hover { background: rgba(199,205,214,0.08); }
+  .recalc-btn:disabled { opacity: 0.4; cursor: wait; }
+
+  footer {
+    margin-top: 64px;
+    text-align: center;
+    color: var(--text-faint);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.05em;
+  }
+
+  @media (max-width: 860px) {
+    .mirror { grid-template-columns: 1fr; }
+    .mirror-line { display: none; }
+    .side { padding: 0 !important; margin-bottom: 40px; }
+    .whatif-grid { grid-template-columns: 1fr; }
+    header { flex-direction: column; align-items: flex-start; gap: 16px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fog { transition: none; }
+  }
+
+  /* ONBOARDING */
+  .onboard-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 12, 16, 0.92);
+    backdrop-filter: blur(6px);
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    transition: opacity 0.35s ease;
+  }
+  .onboard-overlay.hidden {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .onboard-card {
+    max-width: 460px;
+    background: var(--bg-panel);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 40px;
+    text-align: left;
+  }
+  .onboard-card .logo { margin-bottom: 18px; }
+  .onboard-card h2 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 20px;
+    line-height: 1.4;
+    margin: 0 0 14px;
+    color: var(--text-primary);
+  }
+  .onboard-card p {
+    font-size: 14px;
+    color: var(--text-secondary);
+    margin: 0 0 28px;
+    line-height: 1.6;
+  }
+  .onboard-steps {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 28px;
+  }
+  .onboard-steps li {
+    display: flex;
+    gap: 12px;
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-bottom: 12px;
+  }
+  .onboard-steps .num {
+    font-family: var(--font-mono);
+    color: var(--mercury-1);
+    flex: 0 0 auto;
+  }
+  .onboard-btn {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(120deg, var(--mercury-1), var(--mercury-2));
+    color: #0a0c10;
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+  }
+
+  .reset-btn {
+    display: none;
+    width: 100%;
+    padding: 12px;
+    margin-top: 12px;
+    background: none;
+    border: 1px solid var(--line);
+    color: var(--text-secondary);
+    border-radius: 6px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .reset-btn.show { display: block; }
+  .reset-btn:hover { border-color: var(--coral); color: var(--coral); }
+</style>
+</head>
+<body>
+
+<div class="onboard-overlay" id="onboardOverlay">
+  <div class="onboard-card">
+    <div class="logo">Mirror<span>Me</span></div>
+    <h2>See where your habits are actually taking you.</h2>
+    <p>Move a few sliders about your day. MirrorMe writes you a short, honest letter from your future self — 6 months and 2 years from now.</p>
+    <ul class="onboard-steps">
+      <li><span class="num">01</span> Set your sleep, screen time, spending, and exercise</li>
+      <li><span class="num">02</span> Tap "See your future self" and read your projection</li>
+      <li><span class="num">03</span> Try changing one habit to see how the future shifts</li>
+    </ul>
+    <button class="onboard-btn" id="onboardStart">Get started</button>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <header>
+    <div>
+      <div class="logo">Mirror<span>Me</span></div>
+      <div class="tagline">a letter from who you're becoming</div>
+    </div>
+    <button class="demo-toggle" id="demoToggle">DEMO MODE: OFF</button>
+  </header>
+
+  <div class="mirror">
+    <div class="side left">
+      <div class="side-label">Your habits today</div>
+
+      <div class="field">
+        <label>Sleep <span class="val" id="sleepVal">6 hrs/night</span></label>
+        <input type="range" id="sleep" min="3" max="10" value="6" step="0.5">
+      </div>
+      <div class="field">
+        <label>Screen time <span class="val" id="screenVal">5 hrs/day</span></label>
+        <input type="range" id="screen" min="1" max="12" value="5" step="0.5">
+      </div>
+      <div class="field">
+        <label>Weekly discretionary spending <span class="val" id="spendVal">₹1500</span></label>
+        <input type="range" id="spend" min="0" max="6000" value="1500" step="100">
+      </div>
+      <div class="field">
+        <label>Exercise <span class="val" id="exerciseVal">1 day/week</span></label>
+        <input type="range" id="exercise" min="0" max="7" value="1" step="1">
+      </div>
+
+      <button class="generate-btn" id="generateBtn">See your future self →</button>
+    </div>
+
+    <div class="mirror-line"></div>
+
+    <div class="side right">
+      <div class="side-label">Your future, projected</div>
+
+      <div class="result-card">
+        <div class="eyebrow">6 months from now</div>
+        <p id="sixMoText">Your projection will appear here.</p>
+        <div class="fog" id="fog6">generating projection…</div>
+      </div>
+
+      <div class="timeline">
+        <div class="tl-point"><div class="tl-dot"></div><div class="tl-label">NOW</div></div>
+        <div class="tl-line"></div>
+        <div class="tl-point"><div class="tl-dot"></div><div class="tl-label">6 MO</div></div>
+        <div class="tl-line"></div>
+        <div class="tl-point"><div class="tl-dot"></div><div class="tl-label">2 YR</div></div>
+      </div>
+
+      <div class="result-card" style="margin-top: 32px;">
+        <div class="eyebrow">2 years from now</div>
+        <p id="twoYrText">Your projection will appear here.</p>
+        <div class="fog" id="fog2">generating projection…</div>
+      </div>
+
+      <div class="key-stat" id="keyStat">—</div>
+      <div class="key-stat-label" id="keyStatLabel">KEY PROJECTION</div>
+
+      <button class="reset-btn" id="resetBtn">↺ Start over with new habits</button>
+    </div>
+  </div>
+
+  <div class="whatif">
+    <div class="whatif-header">What if you changed one thing?</div>
+    <div class="whatif-sub">Adjust your screen time and see how the trajectory shifts.</div>
+
+    <div class="whatif-grid">
+      <div>
+        <div class="field">
+          <label>New screen time <span class="val" id="whatifVal">3 hrs/day</span></label>
+          <input type="range" id="whatifScreen" min="1" max="12" value="3" step="0.5">
+        </div>
+        <button class="recalc-btn" id="recalcBtn">Recalculate future →</button>
+      </div>
+      <div>
+        <div class="improvement-banner" id="improvementBanner"></div>
+        <div class="result-card" style="margin-bottom: 12px;">
+          <div class="eyebrow">6 months — revised</div>
+          <p id="whatifSix">Run the projection first, then try this.</p>
+          <div class="fog cleared" id="fogWhatif6"></div>
+        </div>
+        <div class="result-card">
+          <div class="eyebrow">2 years — revised</div>
+          <p id="whatifTwo"></p>
+          <div class="fog cleared" id="fogWhatif2"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>MIRRORME — BUILT FOR [YOUR HACKATHON NAME] — PROTOTYPE V1</footer>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+
+// live slider labels
+$('sleep').oninput = e => $('sleepVal').textContent = `${e.target.value} hrs/night`;
+$('screen').oninput = e => $('screenVal').textContent = `${e.target.value} hrs/day`;
+$('spend').oninput = e => $('spendVal').textContent = `₹${e.target.value}`;
+$('exercise').oninput = e => $('exerciseVal').textContent = `${e.target.value} day${e.target.value == 1 ? '' : 's'}/week`;
+$('whatifScreen').oninput = e => $('whatifVal').textContent = `${e.target.value} hrs/day`;
+
+let demoMode = false;
+let lastHabits = null;
+
+$('onboardStart').onclick = () => {
+  $('onboardOverlay').classList.add('hidden');
+};
+
+$('resetBtn').onclick = () => {
+  lastHabits = null;
+  ['sleep','screen','spend','exercise'].forEach(id => {
+    $(id).value = $(id).defaultValue;
+    $(id).dispatchEvent(new Event('input'));
+  });
+  $('sixMoText').textContent = 'Your projection will appear here.';
+  $('twoYrText').textContent = 'Your projection will appear here.';
+  $('keyStat').textContent = '—';
+  $('fog6').classList.remove('cleared');
+  $('fog2').classList.remove('cleared');
+  $('whatifSix').textContent = 'Run the projection first, then try this.';
+  $('whatifTwo').textContent = '';
+  $('improvementBanner').classList.remove('show');
+  $('resetBtn').classList.remove('show');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+};
+
+$('demoToggle').onclick = () => {
+  demoMode = !demoMode;
+  $('demoToggle').classList.toggle('active', demoMode);
+  $('demoToggle').textContent = `DEMO MODE: ${demoMode ? 'ON' : 'OFF'}`;
+};
+
+function fallbackPrimary(habits) {
+  const sleep = habits.sleep, screen = habits.screen, spend = habits.spend, exercise = habits.exercise;
+  const yearlySpend = spend * 52;
+  const screenDaysTwoYear = Math.round((screen * 365 * 2) / 24);
+
+  // Sleep commentary, changes by tier
+  let sleepLine;
+  if (sleep < 5) sleepLine = `You sleep only ${sleep} hours a night. That is very little. You'r not just losing sleep-you're borrowing energy from tomorrow.`;
+  else if (sleep < 6.5) sleepLine = `You sleep ${sleep} hours a night. That is a bit low. Your energy will likely dip in the afternoons.`;
+  else if (sleep <= 8) sleepLine = `You sleep ${sleep} hours a night. That is a healthy amount. Your body should recover well most days.`;
+  else sleepLine = `You sleep ${sleep} hours a night. That is plenty. You should wake up feeling rested most days.`;
+
+  // Spend commentary, changes by tier
+  let spendLine;
+  const halfYearSpend = Math.round(yearlySpend/2).toLocaleString('en-IN');
+  if (spend > 1500) spendLine = `That's not "just₹${spend} a week." In 6 months that's about ₹${halfYearSpend}. That's money that could have gone to a new phone, a small trip, or a nice gift for your partner. `;
+  else if (spend > 1000) spendLine = `You spend ₹${spend} a week without much of a plan. Over 6 months that adds up to ₹${halfYearSpend}. You may not remember what it went on. `;
+  else spendLine = `You spend ₹${spend} a week on things you don't plan for. That's about ₹${halfYearSpend} over 6 months — a small, manageable amount.`;
+
+  // Screen time commentary, changes by tier
+  let screenLine;
+  if (screen > 4) screenLine = `${screen} hours a day doesn't sound like much. But in 2 years, that's ${screenDaysTwoYear} full days gone. That's like [4 months] of your life - gone to screen or just scrolling.`;
+  else if (screen > 7) screenLine = `${screen} hours every day. In 2 years, that's ${screenDaysTwoYear} fulldays. Almost 7months of your life spent looking at a screen. Not working, Not Traveling, Not living. Just scrolling.`;
+  else screenLine = `You look at your screen ${screen} hours every day. Over two years, that's ${screenDaysTwoYear} days. That's a fairly light amount compared to most people.`;
+
+  // Exercise commentary, changes by tier
+  let exerciseLine;
+  if (exercise === 0) exerciseLine = `You don't exercise today. That's fine for one day, but repeat that for 2 years,and those small "I'll do it tommorrow" moments become 730 days without movement.`;
+  else if (exercise < 3) exerciseLine = `You exercise only ${exercise} day${exercise==1?'':'s'} a week. Your body may feel more tired than it should.`;
+  else exerciseLine = `You exercise ${exercise} days a week. That's a solid habit that should keep your body feeling strong.`;
+
+  return {
+    six_months: `${sleepLine} ${spendLine}`,
+    two_years: `${screenLine} ${exerciseLine}`,
+    key_stat: screen > 4 || exercise < 2
+      ? `${screenDaysTwoYear} days of your life spent on staring at a screens and not living`
+      : `₹${halfYearSpend} spent without a plan in just 6 months`
+  };
+}
+
+function fallbackWhatif(habits, newScreen) {
+  const oldHours = habits.screen * 365 * 2;
+  const newHours = newScreen * 365 * 2;
+  const savedHours = Math.round((oldHours - newHours));
+  const savedDays = Math.round(savedHours / 24);
+  const improved = savedDays > 0;
+
+  let sixMo, twoYr;
+  if (improved && savedDays > 60) {
+    sixMo = `Cutting your screen time to ${newScreen} hours a day is a big change. You'll notice real free time within weeks.`;
+    twoYr = `Over two years, this saves you ${savedDays} days. That's a huge amount of time back for things you actually care about.`;
+  } else if (improved) {
+    sixMo = `Cutting your screen time to ${newScreen} hours a day helps a little. You'll get back small pockets of time each week.`;
+    twoYr = `Over two years, this saves you about ${savedDays} days. It's a small but real improvement.`;
+  } else {
+    sixMo = `Raising your screen time to ${newScreen} hours a day means less free time each week than before.`;
+    twoYr = `Over two years, this costs you about ${Math.abs(savedDays)} more days on your screen than your original plan.`;
+  }
+
+  return {
+    six_months: sixMo,
+    two_years: twoYr,
+    improvement_stat: `${Math.abs(savedDays)} ${improved ? 'fewer' : 'more'} days lost to screens`
+  };
+}
+
+async function callClaude(systemPrompt, userPrompt) {
+  const response = await fetch("https://api.anthropic.com/v1/messages", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      model: "claude-sonnet-4-6",
+      max_tokens: 1000,
+      system: systemPrompt,
+      messages: [{ role: "user", content: userPrompt }]
+    })
+  });
+  const data = await response.json();
+  const text = data.content.map(b => b.text || "").join("");
+  const clean = text.replace(/```json|```/g, "").trim();
+  return JSON.parse(clean);
+}
+
+const PRIMARY_SYSTEM = `You are a "future self" simulator. Based on a person's current daily habits, generate a realistic, specific projection of their life at two time points: 6 months from now, and 2 years from now.
+
+LANGUAGE RULES (very important, follow strictly):
+- Write like you're explaining to a 10-year-old. Use only simple, common words.
+- Each sentence must be SHORT — under 15 words. One idea per sentence. No em-dashes, no semi-colons, no joining two ideas with "and" or commas into a long sentence.
+- Never use words like: "discretionary", "trajectory", "compounding", "baseline", "chronic", "manifest", "cumulative", "quietly become". If you catch yourself writing a fancy word, stop and replace it with a plain one.
+- Use everyday comparisons (e.g. "that's like watching 750 movies back to back", "that's enough for a new phone").
+- Example of the exact tone to match: "You will spend about ₹39,000 on things you don't need. That's enough money for a new phone or a small trip. Your body will feel stiff and tired because you haven't moved much in 180 days."
+
+CONTENT RULES:
+- Be specific and concrete, not generic motivational language.
+- Use the actual numbers given (do simple math where relevant, e.g. weekly spending x 52 = yearly total).
+- Write in second person ("you").
+- Keep each timeframe to 3-4 short sentences MAX. No fluff, no disclaimers.
+- Tone: matter-of-fact and a little unsettling, like a wake-up call, NOT preachy.
+- Do NOT diagnose any medical or mental health condition.
+- Respond ONLY with strict JSON, no markdown, no extra text, in this exact shape:
+{"six_months": "string", "two_years": "string", "key_stat": "string"}`;
+
+const WHATIF_SYSTEM = `You are a "future self" simulator. A user previously saw a projection based on their habits. Now they've changed ONE habit and want to see how the future shifts.
+
+LANGUAGE RULES (very important, follow strictly):
+- Write like you're explaining to a 10-year-old. Use only simple, common words.
+- Each sentence must be SHORT — under 15 words. One idea per sentence. No em-dashes, no semi-colons.
+- Never use words like: "discretionary", "trajectory", "compounding", "baseline", "cumulative", "manifest". Use plain, everyday words instead.
+- Use everyday comparisons where helpful (e.g. "that's like getting back a full weekend every month").
+
+CONTENT RULES:
+- Compare directly against the original projection.
+- Be specific with numbers.
+- Keep each timeframe to 3-4 short sentences MAX.
+- Tone: encouraging but grounded in real numbers.
+- Respond ONLY with strict JSON, no markdown, no extra text, in this exact shape:
+{"six_months": "string", "two_years": "string", "improvement_stat": "string"}`;
+
+function revealFog(fogId) {
+  $(fogId).classList.add('cleared');
+}
+
+$('generateBtn').onclick = async () => {
+  const habits = {
+    sleep: $('sleep').value,
+    screen: $('screen').value,
+    spend: $('spend').value,
+    exercise: $('exercise').value
+  };
+  lastHabits = habits;
+
+  const btn = $('generateBtn');
+  btn.disabled = true;
+  btn.textContent = 'reading the signs…';
+  $('fog6').classList.remove('cleared');
+  $('fog2').classList.remove('cleared');
+
+  let result;
+  try {
+    if (demoMode) throw new Error('demo mode');
+    const userPrompt = `USER'S CURRENT HABITS:
+- Sleep: ${habits.sleep} hours/night
+- Screen time: ${habits.screen} hours/day
+- Weekly discretionary spending: ₹${habits.spend}
+- Exercise: ${habits.exercise} days/week`;
+    result = await callClaude(PRIMARY_SYSTEM, userPrompt);
+  } catch (err) {
+    result = fallbackPrimary({
+      sleep: +habits.sleep, screen: +habits.screen,
+      spend: +habits.spend, exercise: +habits.exercise
+    });
+  }
+
+  $('sixMoText').textContent = result.six_months;
+  $('twoYrText').textContent = result.two_years;
+  $('keyStat').textContent = result.key_stat;
+
+  revealFog('fog6');
+  revealFog('fog2');
+  $('resetBtn').classList.add('show');
+
+  btn.disabled = false;
+  btn.textContent = 'See your future self →';
+};
+
+$('recalcBtn').onclick = async () => {
+  if (!lastHabits) {
+    alert('Generate your primary projection first, on the left.');
+    return;
+  }
+  const newScreen = $('whatifScreen').value;
+  const btn = $('recalcBtn');
+  btn.disabled = true;
+  btn.textContent = 'recalculating…';
+  $('fogWhatif6').classList.remove('cleared');
+  $('fogWhatif2').classList.remove('cleared');
+
+  let result;
+  try {
+    if (demoMode) throw new Error('demo mode');
+    const userPrompt = `ORIGINAL HABITS:
+- Sleep: ${lastHabits.sleep} hrs/night
+- Screen time: ${lastHabits.screen} hrs/day
+- Weekly spending: ₹${lastHabits.spend}
+- Exercise: ${lastHabits.exercise} days/week
+
+UPDATED HABIT (only one changed):
+- Screen time: ${newScreen}`;
+    result = await callClaude(WHATIF_SYSTEM, userPrompt);
+  } catch (err) {
+    result = fallbackWhatif({
+      sleep: +lastHabits.sleep, screen: +lastHabits.screen,
+      spend: +lastHabits.spend, exercise: +lastHabits.exercise
+    }, +newScreen);
+  }
+
+  $('whatifSix').textContent = result.six_months;
+  $('whatifTwo').textContent = result.two_years;
+  $('improvementBanner').textContent = `↑ ${result.improvement_stat}`;
+  $('improvementBanner').classList.add('show');
+
+  revealFog('fogWhatif6');
+  revealFog('fogWhatif2');
+
+  btn.disabled = false;
+  btn.textContent = 'Recalculate future →';
+};
+</script>
+</body>
+</html>
